@@ -65,7 +65,7 @@ addBtn.addEventListener('click', () => {
     addTodo()
 })
 function addTodo() {
-        const name= todoInput.name
+        const name= todoInput.value.trim()
         if(name!=='') {
             todoList.push({name, isCompleted: false})
 
