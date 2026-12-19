@@ -1,0 +1,158 @@
+:root{
+    --bg-top: #10b981;
+    --bg-bottom: #064e3b;
+    --card-bg: #ffffff;
+    --primary-accent: #059669;
+    --accent-hover: #047857;
+    --text-dark: #1e293b;
+    --text-muted: #94a3b8;
+    --border-light: #e2e8f0;
+    --alert-color: #ef4444;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif,-apple-system, BlinkMacSystemFont, 'Segoe UI';
+}
+body{
+    min-height: 100dvh;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 26px;
+}
+.todo-card{
+    background-color: var(--card-bg);
+    width: min(100%, 460px);
+    border-radius: 16px;
+    padding: 36px 30px 24px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0, 0.2)
+}
+h1{
+    color: var(--text-dark);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 1.30em;
+    margin-bottom: 24px;
+}
+.input-group{
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-light);
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+.input-group input{
+    border: none;
+    outline: none;
+    flex: 1;
+    color: var(--text-dark);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+.input-group button{
+    color: #ffffff;
+    background-color: var(--primary-accent);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+.input-group button:hover{
+    background-color: var(--accent-hover);
+} 
+.todo-list{
+    list-style-type: none;
+    max-height: 220px;
+    padding-right: 12px;
+    margin-bottom: 14px;
+}
+.todo-list::-webkit-scrollbar{
+    width: 6px;
+}
+.todo-list::-webkit-scrollbar-track{
+    background: transparent;
+}
+.todo-list::-webkit-scrollbar-thumb{
+    background-color: var(--primary-accent);
+    border-radius: 10px;
+}
+.todo-list li{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    cursor: pointer;    
+}
+li div{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+.circle{
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border-light);
+}
+.todo-list li.completed .circle{
+    background-color: var(--primary-accent);
+    border-color: var(--primary-accent);
+}
+.todo-list li.completed .task-text{
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+li button{
+    border: none;
+    background-color: var(--text-muted);
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+li div button:hover{
+    background-color: var(--alert-color);
+}
+.card-footer{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border-light);
+    padding-top: 16px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+.delete-all{
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+}
+.delete-all:hover{
+    color: var(--alert-color);
+}
+.credit{
+    display: flex;
+    gap: 10px;
+    background-color: var(--card-bg);
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--text-dark);
+}
+.credit .author{
+    color: var(--primary-accent);
+    font-weight: 600;
+}
